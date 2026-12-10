@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sakura Gastronomia Japonesa em Vila Mariana, SP. Sushi premium, sashimi fresco, pratos quentes e experiência omakase. Cardápio completo.">
+    <title>Sakura Gastronomia Japonesa | Cardápio Completo | Vila Mariana, SP</title>
+    
+    <!-- 🚨 ATENÇÃO: ATUALIZE AQUI: Schema.org para SEO Local -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Sakura Gastronomia Japonesa",
+      "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Domingos de Morais, 1234",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "04010-001",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -23.5874,
+        "longitude": -46.6382
+      },
+      "telephone": "+5511987654321",
+      "servesCuisine": "Japanese",
+      "priceRange": "$$$",
+      "menu": "https://sakuravilamariana.com.br/#servicos"
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           🎨 VARIÁVEIS E RESET (Design System)
+           ========================================================= */
+        :root {
+            --color-bg: #F9F7F2;
+            --color-text: #1A1A1A;
+            --color-primary: #2A364C; /* Indigo Profundo */
+            --color-accent: #D4AF37;  /* Dourado Envelhecido */
+            --color-surface: #FFFFFF;
+            --color-muted: #6B7280;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Manrope', sans-serif;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --color-bg: #121212;
+            --color-text: #E5E7EB;
+            --color-primary: #E5E7EB;
+            --color-accent: #FCD34D;
+            --color-surface: #1E1E1E;
+            --color-muted: #9CA3AF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* =========================================================
+           🎨 COMPONENTES GLOBAIS
+           ========================================================= */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 96px 0; }
+        .text-center { text-align: center; }
+        .max-w-prose { max-width: 65ch; margin-left: auto; margin-right: auto; }
+        
+        h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; font-weight: 600; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px; }
+        h3 { font-size: 1.35rem; margin-bottom: 8px; }
+        
+        .text-italic { font-style: italic; color: var(--color-accent); }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 16px 32px; border-radius: 50px; font-weight: 600;
+            text-decoration: none; transition: var(--transition); cursor: pointer; border: none;
+            font-size: 1rem; gap: 8px;
+        }
+        .btn-primary { background: var(--color-primary); color: #FFF; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: var(--color-accent); color: var(--color-text); }
+        .btn-outline { border: 2px solid var(--color-primary); color: var(--color-primary); background: transparent; }
+        .btn-outline:hover { background: var(--color-primary); color: #FFF; }
+
+        /* Grain Texture */
+        .grain-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--color-accent);
+            width: 0%; z-index: 10000; transition: width 0.1s;
+        }
+
+        /* =========================================================
+           🎨 HEADER & NAV
+           ========================================================= */
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 16px 0; transition: var(--transition);
+        }
+        .header.scrolled {
+            background: rgba(249, 247, 242, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-sm);
+        }
+        [data-theme="dark"] .header.scrolled { background: rgba(18, 18, 18, 0.85); }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: var(--color-text); text-decoration: none; cursor: pointer; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--color-text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--color-accent); }
+        
+        .theme-toggle {
+            background: none; border: 1px solid var(--color-muted); border-radius: 50%;
+            width: 40px; height: 40px; cursor: pointer; color: var(--color-text);
+            display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .theme-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+        /* =========================================================
+           🎨 HERO SECTION
+           ========================================================= */
+        .hero {
+            min-height: 95vh; display: flex; align-items: center; position: relative;
+            padding-top: 80px; overflow: hidden;
+        }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-image-wrapper {
+            position: relative; z-index: 2; border-radius: var(--radius);
+            transform: rotate(2deg); overflow: hidden; box-shadow: var(--shadow-md);
+        }
+        .hero-image { width: 100%; height: auto; display: block; }
+        
+        .blob {
+            position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; z-index: 1;
+            animation: float 10s infinite ease-in-out;
+        }
+        .blob-1 { width: 400px; height: 400px; background: var(--color-accent); top: -10%; right: -10%; }
+        .blob-2 { width: 300px; height: 300px; background: var(--color-primary); bottom: 10%; left: -5%; animation-delay: -5s; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -30px); } }
+
+        .hero-badges { display: flex; gap: 16px; margin-top: 32px; }
+        .badge {
+            background: var(--color-surface); padding: 12px 20px; border-radius: 8px;
+            box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 8px;
+            font-size: 0.9rem; font-weight: 600;
+        }
+
+        /* =========================================================
+           🎨 AUTHORITY STRIP (Counters)
+           ========================================================= */
+        .authority-strip {
+            margin-top: -60px; position: relative; z-index: 10; padding-bottom: 48px;
+        }
+        .counters-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+        }
+        .counter-card {
+            background: var(--color-surface); padding: 32px 24px; border-radius: var(--radius);
+            box-shadow: var(--shadow-md); text-align: center;
+            border-bottom: 3px solid var(--color-accent);
+        }
+        .counter-number { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; color: var(--color-primary); display: block; }
+        .counter-label { font-size: 0.9rem; color: var(--color-muted); margin-top: 8px; }
+
+        /* =========================================================
+           🎨 MARQUEE
+           ========================================================= */
+        .marquee-section { background: var(--color-primary); color: #FFF; padding: 24px 0; overflow: hidden; }
+        .marquee-track { display: flex; gap: 48px; animation: marquee 25s linear infinite; width: max-content; }
+        .marquee-item { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; white-space: nowrap; display: flex; align-items: center; gap: 16px; }
+        .marquee-item::before { content: "✦"; color: var(--color-accent); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* =========================================================
+           🎨 DESTAQUE DO MÊS
+           ========================================================= */
+        .highlight-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a2333 100%);
+            color: #FFF; border-radius: var(--radius); padding: 48px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+            position: relative; overflow: hidden;
+        }
+        .highlight-badge {
+            position: absolute; top: 24px; right: -32px; background: var(--color-accent);
+            color: var(--color-text); padding: 8px 40px; transform: rotate(45deg);
+            font-weight: 700; font-size: 0.85rem; box-shadow: var(--shadow-sm);
+        }
+        .highlight-img { width: 100%; border-radius: 8px; transform: rotate(-3deg); border: 4px solid rgba(255,255,255,0.1); }
+
+        /* =========================================================
+           🎨 CARDÁPIO / SERVIÇOS (EXPANDIDO COM FILTROS)
+           ========================================================= */
+        .menu-filters {
+            display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 48px;
+        }
+        .filter-btn {
+            padding: 10px 24px; border-radius: 50px; border: 1px solid var(--color-muted);
+            background: transparent; color: var(--color-text); cursor: pointer;
+            font-family: var(--font-sans); font-weight: 600; font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--color-primary); color: #FFF; border-color: var(--color-primary);
+        }
+        [data-theme="dark"] .filter-btn.active { color: #121212; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+        .service-card {
+            background: var(--color-surface); border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow-sm); transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.3s ease;
+        }
+        .service-card.hidden { display: none; }
+        .service-card:not(.hidden) { animation: fadeInUp 0.5s ease forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+        .service-img-wrapper { overflow: hidden; height: 200px; }
+        .service-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .service-card:hover .service-img { transform: scale(1.07); }
+        .service-content { padding: 24px; }
+        .service-desc { color: var(--color-muted); font-size: 0.95rem; line-height: 1.6; }
+        .service-price { color: var(--color-accent); font-weight: 700; font-size: 1.25rem; margin-top: 16px; display: block; }
+
+        /* =========================================================
+           🎨 GALERIA ASSIMÉTRICA
+           ========================================================= */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px;
+        }
+        .gallery-item { position: relative; border-radius: 8px; overflow: hidden; cursor: pointer; }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover .gallery-img { transform: scale(1.05); }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #FFF; opacity: 0; transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-caption { opacity: 1; }
+
+        /* =========================================================
+           🎨 FAQ ACCORDION
+           ========================================================= */
+        .faq-item { border-bottom: 1px solid rgba(0,0,0,0.1); margin-bottom: 16px; }
+        .faq-question {
+            width: 100%; text-align: left; padding: 24px 0; background: none; border: none;
+            font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-text);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-icon { transition: transform 0.3s; font-size: 1.5rem; color: var(--color-accent); }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s;
+            color: var(--color-muted); max-width: 65ch;
+        }
+        .faq-item.active .faq-answer { max-height: 300px; padding-bottom: 24px; }
+
+        /* =========================================================
+           🎨 FORMULÁRIO & CONTATO
+           ========================================================= */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-input, .form-textarea {
+            width: 100%; padding: 16px; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px;
+            background: var(--color-surface); color: var(--color-text); font-family: var(--font-sans);
+            transition: border-color 0.2s;
+        }
+        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--color-accent); }
+        .form-textarea { min-height: 120px; resize: vertical; }
+
+        /* =========================================================
+           🎨 FOOTER & MOBILE STICKY
+           ========================================================= */
+        .footer { background: var(--color-primary); color: #FFF; padding: 64px 0 120px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 48px; }
+        .footer a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; display: block; margin-bottom: 12px; }
+        .footer a:hover { color: var(--color-accent); }
+        
+        .mobile-sticky-bar {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background: var(--color-surface); box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            padding: 12px 24px; z-index: 999; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        .mobile-sticky-bar .btn { width: 100%; padding: 14px; font-size: 0.9rem; }
+
+        /* =========================================================
+           🎨 EASTER EGG & UTILS
+           ========================================================= */
+        .emoji-rain {
+            position: fixed; top: -50px; font-size: 24px; z-index: 9999;
+            animation: fall linear forwards; pointer-events: none;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        
+        .page { display: none; animation: fadeIn 0.5s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================================
+           📱 RESPONSIVIDADE
+           ========================================================= */
+        @media (max-width: 968px) {
+            .hero-grid, .highlight-card, .contact-grid { grid-template-columns: 1fr; }
+            .counters-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-image-wrapper { transform: rotate(0); margin-top: 32px; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .mobile-sticky-bar { display: grid; }
+            .footer { padding-bottom: 100px; }
+            .highlight-badge { font-size: 0.75rem; padding: 6px 30px; }
+            .menu-filters { gap: 8px; }
+            .filter-btn { padding: 8px 16px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="grain-overlay"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo" id="logoEasterEgg">Sakura <span class="text-italic">Japonesa</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home')">Início</a></li>
+                    <li><a href="#servicos" onclick="showPage('home')">Cardápio</a></li>
+                    <li><a href="#sobre" onclick="showPage('home')">Sobre</a></li>
+                    <li><a href="#" onclick="showPage('privacy')">Privacidade</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">◐</button>
+        </div>
+    </header>
+
+    <main id="app">
+        <!-- 🏠 PÁGINA HOME -->
+        <div id="page-home" class="page active">
+            
+            <!-- Hero -->
+            <section class="hero">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <h1>A Arte do Sushi no <span class="text-italic">Coração</span> da Vila Mariana</h1>
+                        <p class="max-w-prose" style="margin: 24px 0; font-size: 1.1rem; color: var(--color-muted);">
+                            Cardápio completo com ingredientes frescos selecionados diariamente. Do temaki do dia a dia à experiência Omakase de 12 tempos.
+                        </p>
+                        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                            <a href="#contato" class="btn btn-primary">Reservar Mesa</a>
+                            <a href="#servicos" class="btn btn-outline">Ver Cardápio Completo</a>
+                        </div>
+                        <div class="hero-badges">
+                            <div class="badge">🏆 15 Anos de Tradição</div>
+                            <div class="badge">🐟 Peixe Fresco Diário</div>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&q=80" alt="Prato de sushi premium" class="hero-image" width="600" height="400" loading="eager" decoding="async">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authority Strip -->
+            <section class="authority-strip">
+                <div class="container">
+                    <div class="counters-grid">
+                        <div class="counter-card">
+                            <span class="counter-number" data-target="15">0</span>
+                            <span class="counter-label">Anos de História</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="counter-number" data-target="50000">0</span>
+                            <span class="counter-label">Clientes Satisfeitos</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="counter-number" data-target="42">0</span>
+                            <span class="counter-label">Opções no Cardápio</span>
+                        </div>
+                        <div class="counter-card">
+                            <span class="counter-number" data-target="4.9">0</span>
+                            <span class="counter-label">Avaliação Média</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Marquee -->
+            <div class="marquee-section">
+                <div class="marquee-track">
+                    <span class="marquee-item">Sashimi Premium</span>
+                    <span class="marquee-item">Temakis Recheados</span>
+                    <span class="marquee-item">Omakase Experience</span>
+                    <span class="marquee-item">Sake Importado</span>
+                    <span class="marquee-item">Pratos Quentes</span>
+                    <span class="marquee-item">Sashimi Premium</span>
+                    <span class="marquee-item">Temakis Recheados</span>
+                    <span class="marquee-item">Omakase Experience</span>
+                    <span class="marquee-item">Sake Importado</span>
+                    <span class="marquee-item">Pratos Quentes</span>
+                </div>
+            </div>
+
+            <!-- Destaque do Mês -->
+            <section class="section" id="destaque">
+                <div class="container">
+                    <div class="highlight-card">
+                        <div class="highlight-badge">EDIÇÃO LIMITADA</div>
+                        <div>
+                            <h2 style="color: #FFF; margin-bottom: 16px;">Festival de <span class="text-italic">Uni & Trufa Negra</span></h2>
+                            <p style="color: rgba(255,255,255,0.8); margin-bottom: 24px;">
+                                Combinação exclusiva de outono. Ouriço do mar (Uni) fresco, finalizado com lâminas de trufa negra e ouro comestível.
+                            </p>
+                            <a href="https://wa.me/5511987654321?text=Olá!%20Gostaria%20de%20reservar%20o%20Festival%20de%20Uni%20%26%20Trufa." class="btn" style="background: var(--color-accent); color: var(--color-text);">Garantir o Meu</a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=800&q=80" alt="Sushi de trufa" class="highlight-img" width="500" height="350" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </section>
+
+            <!-- CARDÁPIO COMPLETO COM FILTROS -->
+            <section class="section" id="servicos" style="background: var(--color-surface);">
+                <div class="container">
+                    <div class="text-center max-w-prose" style="margin-bottom: 48px;">
+                        <h2>Nosso <span class="text-italic">Cardápio</span></h2>
+                        <p>Seleção completa preparada no momento do pedido, com arroz na temperatura ideal e peixes de procedência certificada.</p>
+                    </div>
+                    
+                    <div class="menu-filters">
+                        <button class="filter-btn active" data-filter="all">Todos</button>
+                        <button class="filter-btn" data-filter="entradas">Entradas</button>
+                        <button class="filter-btn" data-filter="sushis">Sushis & Sashimis</button>
+                        <button class="filter-btn" data-filter="quentes">Pratos Quentes</button>
+                        <button class="filter-btn" data-filter="sobremesas">Sobremesas</button>
+                    </div>
+
+                    <div class="services-grid" id="menuGrid">
+                        <!-- ENTRADAS -->
+                        <div class="service-card" data-category="entradas">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?w=800&q=80" alt="Edamame" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Edamame com Flor de Sal</h3>
+                                <p class="service-desc">Vagens de soja cozidas no vapor, finalizadas com flor de sal e gergelim torrado.</p>
+                                <span class="service-price">R$ 22,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="entradas">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1738681336104-608b4e7dc3b0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Gyoza" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Gyoza de Carne (5 unid.)</h3>
+                                <p class="service-desc">Pasteizinhos japoneses grelhados, recheados com carne suína, repolho e gengibre.</p>
+                                <span class="service-price">R$ 35,00</span>
+                            </div>
+                        </div>
+
+                        <!-- SUSHIS & SASHIMIS -->
+                        <div class="service-card" data-category="sushis">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=80" alt="Combo Sakura" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Combo Sakura (20 peças)</h3>
+                                <p class="service-desc">5 sushis, 5 sashimis, 5 hot rolls e 5 uramakis. A introdução perfeita à nossa cozinha.</p>
+                                <span class="service-price">R$ 89,90</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="sushis">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=800&q=80" alt="Sashimi Atum" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Sashimi de Atum Bluefin (10 fatias)</h3>
+                                <p class="service-desc">Lâminas generosas de atum azul importado, textura amanteigada e sabor intenso.</p>
+                                <span class="service-price">R$ 65,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="sushis">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=800&q=80" alt="Omakase" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Omakase Experience</h3>
+                                <p class="service-desc">Menu degustação de 12 tempos escolhido pelo Chef. Bebidas harmonizadas inclusas.</p>
+                                <span class="service-price">R$ 180,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="sushis">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1582450871972-ab5ca641643d?w=800&q=80" alt="Temaki" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Temaki Salmão Premium</h3>
+                                <p class="service-desc">Cone de alga crocante, arroz japonês temperado, salmão fresco e cream cheese.</p>
+                                <span class="service-price">R$ 32,00</span>
+                            </div>
+                        </div>
+
+                        <!-- PRATOS QUENTES -->
+                        <div class="service-card" data-category="quentes">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=800&q=80" alt="Yakissoba" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Yakissoba de Carne e Legumes</h3>
+                                <p class="service-desc">Macarrão frito ao estilo japonês com carne em tiras, brócolis, cenoura e molho especial.</p>
+                                <span class="service-price">R$ 54,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="quentes">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=80" alt="Teppen" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Teppen de Frango</h3>
+                                <p class="service-desc">Frango em cubos grelhado na chapa com legumes frescos e molho shoyu reduzido.</p>
+                                <span class="service-price">R$ 58,00</span>
+                            </div>
+                        </div>
+
+                        <!-- SOBREMESAS -->
+                        <div class="service-card" data-category="sobremesas">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80" alt="Mochi" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Mochi de Matcha (2 unid.)</h3>
+                                <p class="service-desc">Bolinho de arroz glutinoso recheado com pasta doce de feijão e chá verde matcha.</p>
+                                <span class="service-price">R$ 24,00</span>
+                            </div>
+                        </div>
+                        <div class="service-card" data-category="sobremesas">
+                            <div class="service-img-wrapper">
+                                <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=800&q=80" alt="Brownie" class="service-img" width="400" height="200" loading="lazy" decoding="async">
+                            </div>
+                            <div class="service-content">
+                                <h3>Brownie com Sorvete de Green Tea</h3>
+                                <p class="service-desc">Brownie de chocolate belga morno, servido com bola de sorvete artesanal de chá verde.</p>
+                                <span class="service-price">R$ 34,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeria -->
+            <section class="section">
+                <div class="container">
+                    <h2 class="text-center" style="margin-bottom: 48px;">Nosso <span class="text-italic">Ambiente</span></h2>
+                    <div class="gallery-grid">
+                        <div class="gallery-item wide">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Interior" class="gallery-img" width="600" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-caption">Salão Principal</div>
+                        </div>
+                        <div class="gallery-item tall">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Chef" class="gallery-img" width="300" height="500" loading="lazy" decoding="async">
+                            <div class="gallery-caption">Chef Kenji em Ação</div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=800&q=80" alt="Detalhe" class="gallery-img" width="300" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-caption">Detalhes da Mesa</div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80" alt="Sake" class="gallery-img" width="300" height="250" loading="lazy" decoding="async">
+                            <div class="gallery-caption">Carta de Sakes</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="section" id="faq" style="background: var(--color-surface);">
+                <div class="container max-w-prose">
+                    <h2 class="text-center" style="margin-bottom: 48px;">Perguntas <span class="text-italic">Frequentes</span></h2>
+                    <div class="faq-item">
+                        <button class="faq-question">Vocês entregam na Vila Mariana e região? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">Sim! Entregamos em toda a Vila Mariana, Saúde, Moema e Paraíso. Tempo médio de 40 a 50 minutos, com embalagens térmicas.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">O cardápio possui opções para alérgicos ou celíacos? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">Sim, possuímos opções de sashimi (sem arroz) e sushis com shoyu sem glúten. Avise-nos no pedido!</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Como faço para reservar uma mesa para ocasiões especiais? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">Você pode reservar diretamente pelo nosso WhatsApp. Para grupos acima de 8 pessoas, pedimos confirmação com 24h de antecedência.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contato -->
+            <section class="section" id="contato">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div>
+                            <h2>Entre em <span class="text-italic">Contato</span></h2>
+                            <p style="margin-bottom: 32px; color: var(--color-muted);">Preencha o formulário ou chame no WhatsApp para reservas e pedidos.</p>
+                            
+                            <div style="margin-bottom: 24px;"><strong>📍 Endereço:</strong><br>Rua Domingos de Morais, 1234<br>Vila Mariana, São Paulo - SP</div>
+                            <div style="margin-bottom: 24px;"><strong>📞 WhatsApp:</strong><br>(11) 98765-4321</div>
+                            <div style="margin-bottom: 24px;"><strong>✉️ E-mail:</strong><br>contato@sakuravilamariana.com.br</div>
+                            <div><strong>🕒 Horário:</strong><br>Ter a Dom: 18h às 23h30</div>
+                        </div>
+                        
+                        <form id="contactForm" style="background: var(--color-surface); padding: 32px; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+                            <div class="form-group">
+                                <label class="form-label">Nome Completo</label>
+                                <input type="text" class="form-input" name="nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">WhatsApp</label>
+                                <input type="tel" class="form-input" name="telefone" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mensagem ou Pedido</label>
+                                <textarea class="form-textarea" name="mensagem" placeholder="Ex: Gostaria de reservar o Combo Sakura para 2 pessoas..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar via WhatsApp</button>
+                            <p style="font-size: 0.8rem; color: var(--color-muted); margin-top: 16px; text-align: center;">Seus dados são usados apenas para responder sua solicitação (LGPD).</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 🔒 PÁGINA POLÍTICA DE PRIVACIDADE -->
+        <div id="page-privacy" class="page">
+            <div class="container section">
+                <h1>Política de <span class="text-italic">Privacidade</span></h1>
+                <div class="max-w-prose" style="margin-top: 32px; color: var(--color-muted);">
+                    <p style="margin-bottom: 16px;"><strong>Controlador:</strong> Sakura Gastronomia Japonesa LTDA, CNPJ 34.567.890/0001-12.</p>
+                    <p style="margin-bottom: 16px;">Em conformidade com a LGPD (Lei nº 13.709/2018), coletamos nome, telefone e endereço apenas para processamento de pedidos e reservas.</p>
+                    <h3 style="margin-top: 32px;">Seus Direitos</h3>
+                    <p>Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento via contato@sakuravilamariana.com.br.</p>
+                </div>
+                <button onclick="showPage('home')" class="btn btn-outline" style="margin-top: 32px;">← Voltar ao Início</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 style="color: #FFF; margin-bottom: 16px;">Sakura <span class="text-italic">Japonesa</span></h3>
+                <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">A arte do sushi na Vila Mariana desde 2018.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 16px;">Links Rápidos</h4>
+                <a href="#" onclick="showPage('home')">Início</a>
+                <a href="#servicos" onclick="showPage('home')">Cardápio Completo</a>
+                <a href="#" onclick="showPage('privacy')">Política de Privacidade</a>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 16px;">Contato</h4>
+                <a href="https://wa.me/5511987654321" target="_blank">WhatsApp: (11) 98765-4321</a>
+                <a href="mailto:contato@sakuravilamariana.com.br">contato@sakuravilamariana.com.br</a>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+            © 2026 Sakura Gastronomia Japonesa. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bar -->
+    <div class="mobile-sticky-bar">
+        <a href="https://wa.me/5511987654321" class="btn btn-primary" style="background: #25D366; color: #FFF;">WhatsApp</a>
+        <a href="tel:+5511987654321" class="btn btn-outline">Ligar Agora</a>
+    </div>
+
+    <!-- =========================================================
+         🚀 JAVASCRIPT
+         ========================================================= -->
+    <script>
+        // =================================================================
+        // 🚨 PAINEL DE CONFIGURAÇÃO (EDITE APENAS OS VALORES ENTRE ASPAS)
+        // =================================================================
+        const CONFIG = {
+            whatsappNumber: "5511987654321",
+            email: "contato@sakuravilamariana.com.br",
+            ga4Id: "G-XXXXXXXXXX",
+            gtmId: "GTM-XXXXXXX",
+            metaPixelId: "1234567890",
+            googleAdsId: "AW-XXXXXXXXX",
+            siteUrl: "https://sakuravilamariana.com.br"
+        };
+        // =================================================================
+
+        // 1. ROTEAMENTO SIMPLES (SPA)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(pageId === 'home') setTimeout(initCounters, 100);
+        }
+
+        // 2. TEMA ESCURO
+        function initTheme() {
+            const savedTheme = localStorage.getItem('gv_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeToggle').addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('gv_theme', next);
+            });
+        }
+
+        // 3. SCROLL PROGRESS & HEADER
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('scrollProgress').style.width = (winScroll / height) * 100 + "%";
+            
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // 4. CONTADORES ANIMADOS
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseFloat(entry.target.getAttribute('data-target'));
+                        const isFloat = target % 1 !== 0;
+                        let current = 0;
+                        const increment = target / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                entry.target.textContent = isFloat ? target.toFixed(1) : target.toLocaleString('pt-BR');
+                                clearInterval(timer);
+                            } else {
+                                entry.target.textContent = isFloat ? current.toFixed(1) : Math.floor(current).toLocaleString('pt-BR');
+                            }
+                        }, 30);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        // 5. FAQ ACCORDION
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // 6. FILTRO DO CARDÁPIO (NOVO)
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('.service-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 7. FORMULÁRIO INTELIGENTE (LocalStorage Draft + WhatsApp)
+        const form = document.getElementById('contactForm');
+        const formInputs = form.querySelectorAll('input, textarea');
+
+        formInputs.forEach(input => {
+            const saved = localStorage.getItem(`gv_form_${input.name}`);
+            if (saved) input.value = saved;
+            input.addEventListener('input', (e) => localStorage.setItem(`gv_form_${e.target.name}`, e.target.value));
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const nome = formData.get('nome');
+            const telefone = formData.get('telefone');
+            const mensagem = formData.get('mensagem');
+            const utmSource = localStorage.getItem('gv_utm_source') || 'site_direto';
+            
+            const text = `Olá! Meu nome é *${nome}*.\nTelefone: ${telefone}\n\n${mensagem}\n\n*(Origem: ${utmSource})*`;
+            const encodedText = encodeURIComponent(text);
+            
+            formInputs.forEach(input => localStorage.removeItem(`gv_form_${input.name}`));
+            form.reset();
+            window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodedText}`, '_blank');
+        });
+
+        // 8. RASTREAMENTO DE UTMs
+        function initUTM() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('utm_source')) localStorage.setItem('gv_utm_source', params.get('utm_source'));
+        }
+
+        // 9. EASTER EGG (Chuva de Emojis no Logo)
+        let logoClicks = 0, clickTimer;
+        document.getElementById('logoEasterEgg').addEventListener('click', (e) => {
+            e.preventDefault();
+            logoClicks++;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { logoClicks = 0; }, 800);
+            if (logoClicks === 3) {
+                logoClicks = 0;
+                const emojis = ['🍣', '🍱', '🥢', '🍵', '🌸', '🍶'];
+                for (let i = 0; i < 40; i++) {
+                    const el = document.createElement('div');
+                    el.classList.add('emoji-rain');
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }
+            }
+        });
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initUTM();
+            initCounters();
+            if (!localStorage.getItem('gv_consent')) localStorage.setItem('gv_consent', 'accepted');
+        });
+    </script>
+</body>
+</html>
+
+
+<!-- https://unsplash.com/pt-br/s/fotografias/gyoza -->
